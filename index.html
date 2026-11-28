@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Тренажёры по информатике</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>GlamIT</h1>
+        <p>Практика, закрепление знаний и самопроверка</p>
+    </header>
+
+    <main>
+        <section class="account-panel" aria-labelledby="account-title">
+            <h2 id="account-title">Гламурный кабинет 👑</h2>
+            <p id="account-status" role="status" aria-live="polite">Подключаемся…</p>
+            <div id="guest-panel" hidden>
+                <div class="account-actions">
+                    <button type="button" id="show-login" class="account-primary">Войти ♡</button>
+                    <button type="button" id="show-register" class="account-secondary">Стать кисуней 💅</button>
+                </div>
+                <form id="account-form" hidden>
+                    <label for="nickname">Никнейм</label>
+                    <input id="nickname" name="nickname" autocomplete="username" minlength="3" maxlength="20" required>
+                    <label for="password">Парольчик</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" minlength="8"
+                        maxlength="72" required>
+                    <div id="invitation-field" hidden>
+                        <label for="invitation">Приглашение</label>
+                        <input id="invitation" name="invitation" placeholder="GLAM-XXXXXXX" maxlength="12"
+                            autocomplete="off" autocapitalize="characters" spellcheck="false" disabled>
+                    </div>
+                    <div id="remember-field" class="remember-field">
+                        <label class="remember-label">
+                            <input type="checkbox" id="remember-me">
+                            <span>Запомнить кисуню ♡</span>
+                        </label>
+
+                        <small class="remember-hint">
+                            Только на личном устройстве, заюш!
+                        </small>
+                    </div>
+                    <button id="account-submit" class="account-primary" type="submit">Войти ♡</button>
+                    <button type="button" id="show-reset" class="reset-link">
+                        Забыла парольчик? ♡
+                    </button>
+                </form>
+                <form id="reset-form" hidden>
+
+                    <h3 class="reset-title">
+                        Возвращение легенды ♡
+                    </h3>
+
+                    <p class="reset-description">
+                        Даже иконы гламура иногда забывают
+                        свои парольчики!
+                    </p>
+
+                    <label for="reset-nickname">
+                        Твой легендарный никнейм
+                    </label>
+
+                    <input type="text" id="reset-nickname" placeholder="Никнейм" autocomplete="username" minlength="3"
+                        maxlength="20" required>
+
+                    <label for="reset-code">
+                        Пропуск для возвращения
+                    </label>
+
+                    <input type="text" id="reset-code" placeholder="RESET-XXXXXXX" autocomplete="off" spellcheck="false"
+                        maxlength="13" required>
+
+                    <label for="reset-password">
+                        Новый секретный парольчик
+                    </label>
+
+                    <input type="password" id="reset-password" placeholder="Минимум 8 символов"
+                        autocomplete="new-password" minlength="8" maxlength="72" required>
+
+                    <label for="reset-password-repeat">
+                        Повтори парольчик
+                    </label>
+
+                    <input type="password" id="reset-password-repeat" placeholder="Ещё раз, заюш!"
+                        autocomplete="new-password" minlength="8" maxlength="72" required>
+
+                    <button type="submit" id="reset-submit">
+                        Вернуться в гламур 💅
+                    </button>
+
+                    <button type="button" id="cancel-reset" class="reset-link">
+                        Вернуться ко входу ♡
+                    </button>
+
+                    <p class="reset-hint">
+                        Нет пропуска? Обратись к учителю ♡
+                    </p>
+
+                </form>
+                <p class="account-note">Тренироваться можно и без аккаунта ♡</p>
+            </div>
+            <div id="member-panel" hidden>
+                <p id="account-greeting"></p>
+                <button id="logout" type="button" class="account-secondary">Выйти из аккаунта</button>
+            </div>
+        </section>
+
+        <h2>Каталог тренажёров</h2>
+
+        <section class="trainer-grid">
+            <a class="trainer-card" href="trainers/powers-of-two/index.html">
+                <h3>Степени двойки</h3>
+                <p>Вычисление степеней двойки от 0 до 12.</p>
+                <span>Начать тренировку →</span>
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <p>Тренажёры по информатике</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/auth-storage.js"></script>
+    <script src="js/common.js"></script>
+</body>
+
+</html>
