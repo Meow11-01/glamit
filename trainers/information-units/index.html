@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Единицы измерения информации | GlamIT</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Единицы измерения информации</h1>
+        <p>Тренировка перевода единиц измерения информации</p>
+    </header>
+
+    <main>
+        <a class="back-link" href="../../index.html">
+            ← Вернуться в каталог
+        </a>
+
+        <section class="trainer-panel">
+
+            <div class="activity-selector">
+                <button class="activity-button active" data-activity="practice">
+                    Тренировочка
+                </button>
+
+                <button class="activity-button" data-activity="test">
+                    Самопроверочка
+                </button>
+
+                <button class="activity-button" data-activity="rating">
+                    Главные кисуни 👑
+                </button>
+            </div>
+
+
+            <div class="mode-selector">
+                <button class="mode-button active" data-mode="direct">
+                    В меньшие
+                </button>
+
+                <button class="mode-button" data-mode="reverse">
+                    В большие
+                </button>
+
+                <button class="mode-button" data-mode="mixed">
+                    Смешанный
+                </button>
+            </div>
+
+            <div id="test-progress" hidden>
+                <div class="progress-info">
+                    <span>Самопроверочка</span>
+                    <span id="progress-counter">1 / 10</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progress-fill"></div>
+                </div>
+
+                <div class="timer">
+                    ⏱ <span id="test-timer">00:00.0</span>
+                </div>
+            </div>
+
+            <div class="statistics">
+                <p>Верно: <span id="correct">0</span></p>
+                <p>Ошибок: <span id="incorrect">0</span></p>
+                <p>Серия: <span id="streak">0</span></p>
+            </div>
+
+            <p id="cloud-status" aria-live="polite"></p>
+            <div id="task-area">
+
+                <div class="question" id="question">
+                    4 Кбайт = ? байт
+                </div>
+
+                <form id="answer-form">
+                    <input type="number" id="answer" placeholder="Заюш, введи ответик 💅" min="0" step="1" required
+                        autocomplete="off">
+
+                    <button type="submit" id="check-button">
+                        Проверить ответик ♡
+                    </button>
+                </form>
+
+                <p id="feedback" aria-live="polite"></p>
+            </div>
+
+            <div id="test-results" hidden>
+
+                <h2>Самопроверочка завершена!</h2>
+
+
+                <div id="result-hearts"></div>
+
+                <p id="result-score"></p>
+                <p id="result-time"></p>
+                <p id="record-status" aria-live="polite"></p>
+
+
+                <p id="result-message"></p>
+
+                <div id="mistakes-section">
+                    <h3>Над чем стоит поработать</h3>
+
+                    <div id="mistakes-list"></div>
+                </div>
+
+                <button id="restart-test" class="result-button">
+                    Пройти ещё раз ♡
+                </button>
+
+                <button id="return-practice" class="secondary-button">
+                    Вернуться к тренировочке
+                </button>
+
+            </div>
+
+            <div id="rating-panel" hidden>
+
+                <h2>👑 Главные кисуни единиц измерения</h2>
+                <p class="rating-subtitle">
+                    Зал славы абсолютного гламура
+                </p>
+
+                <p id="rating-status" aria-live="polite"></p>
+
+                <div id="rating-list"></div>
+
+                <div id="personal-record" hidden>
+
+                    <h3>Твой личный рекорд ♡</h3>
+
+                    <div id="personal-record-hearts"></div>
+
+                    <p id="personal-record-time"></p>
+
+                    <p id="personal-record-place"></p>
+
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Тренажёры по информатике</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../js/auth-storage.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
