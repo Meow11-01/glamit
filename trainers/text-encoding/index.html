@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Кодирование текста | GlamIT</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Кодирование текстовой информации</h1>
+        <p>Изучение кодирования символов и вычисление информационного объёма текста</p>
+    </header>
+
+    <main>
+        <a class="back-link" href="../../index.html">
+            ← Вернуться в каталог
+        </a>
+
+        <section class="trainer-panel">
+
+            <div class="activity-selector">
+                <button class="activity-button" data-activity="theory">
+                    Гламурная теория ♡
+                </button>
+
+                <button class="activity-button active" data-activity="practice">
+                    Тренировочка
+                </button>
+
+                <button class="activity-button" data-activity="test">
+                    Самопроверочка
+                </button>
+
+                <button class="activity-button" data-activity="rating">
+                    Главные кисуни 👑
+                </button>
+            </div>
+
+            <div id="theory-panel" class="theory-panel" hidden>
+
+                <h2>Гламурная теория ♡</h2>
+
+                <p class="theory-intro">
+                    Кисуня, даже самое гламурное сообщение
+                    компьютер хранит в виде двоичного кода.
+                    Пора раскрыть секреты цифровой переписки!
+                </p>
+
+                <article class="theory-card">
+                    <h3>1. Гламурный алфавит</h3>
+
+                    <p>
+                        <strong>Алфавит</strong> — набор символов,
+                        используемых для записи информации.
+                    </p>
+
+                    <p>
+                        Символами могут быть буквы, цифры,
+                        знаки препинания, пробелы
+                        и другие специальные знаки.
+                    </p>
+
+                    <p>
+                        <strong>Мощность алфавита</strong> —
+                        количество различных символов в алфавите.
+                    </p>
+
+                    <div class="theory-formula">
+                        N — мощность алфавита
+                    </div>
+
+                    <div class="theory-example">
+                        <h4>Секретный язык кисунь ♡</h4>
+
+                        <p>
+                            Кисуни придумали собственный алфавит,
+                            состоящий из четырёх символов:
+                        </p>
+
+                        <div class="theory-formula">
+                            ♡ ♥ ★ ♔
+                        </div>
+
+                        <p>
+                            Мощность такого алфавита равна 4.
+                        </p>
+
+                        <p>
+                            Даже если кисуня напишет сто сердечек,
+                            мощность алфавита не изменится.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="theory-card">
+                    <h3>2. Секретный код кисуни</h3>
+
+                    <p>
+                        <strong>Кодирование</strong> — представление
+                        информации с помощью определённой
+                        системы кодов.
+                    </p>
+
+                    <p>
+                        В компьютере информация представляется
+                        с помощью двоичных кодов,
+                        состоящих из нулей и единиц.
+                    </p>
+
+                    <p>
+                        При равномерном кодировании
+                        каждому символу соответствует
+                        уникальный код одинаковой длины.
+                    </p>
+
+                    <div class="theory-example">
+                        <h4>Гламурная шифровочка 💅</h4>
+
+                        <p>
+                            Закодируем четыре символа
+                            секретного алфавита кисунь.
+                        </p>
+
+                        <div class="theory-formula">♡ = 00</div>
+                        <div class="theory-formula">♥ = 01</div>
+                        <div class="theory-formula">★ = 10</div>
+                        <div class="theory-formula">♔ = 11</div>
+
+                        <p>Кисуня отправила сообщение:</p>
+
+                        <div class="theory-formula">
+                            ♔ ♡ ★ ♥
+                        </div>
+
+                        <p>Его двоичный код:</p>
+
+                        <div class="theory-formula">
+                            11 00 10 01
+                        </div>
+
+                        <p>
+                            Пробелы между кодами добавлены
+                            только для удобства чтения.
+                        </p>
+                    </div>
+
+                    <h4>Создай собственное секретное сообщение</h4>
+
+                    <div id="alphabet-encoder"></div>
+                </article>
+
+                <article class="theory-card">
+                    <h3>3. Информационный вес символа</h3>
+
+                    <p>
+                        <strong>Информационный вес символа</strong>
+                        при равномерном двоичном кодировании —
+                        количество бит, используемых
+                        для кодирования одного символа.
+                    </p>
+
+                    <div class="theory-formula">
+                        i — информационный вес символа
+                    </div>
+
+                    <p>
+                        Если для кодирования одного символа
+                        используется i бит, можно составить
+                        2<sup>i</sup> различных двоичных кодов.
+                    </p>
+
+                    <div class="theory-formula">
+                        N<sub>max</sub> = 2<sup>i</sup>
+                    </div>
+
+                    <p>
+                        Если используются все возможные коды,
+                        мощность алфавита равна:
+                    </p>
+
+                    <div class="theory-formula">
+                        N = 2<sup>i</sup>
+                    </div>
+
+                    <div class="theory-example">
+                        <h4>Гламурная коллекция символов ♔</h4>
+
+                        <p>
+                            Кисуни создали алфавит
+                            из 32 различных символов.
+                            Сколько бит необходимо
+                            для кодирования одного символа?
+                        </p>
+
+                        <div class="theory-formula">
+                            32 = 2<sup>5</sup>
+                        </div>
+
+                        <p>
+                            Ответ: 5 бит.
+                        </p>
+                    </div>
+
+                    <h4>Интерактивный гламурный алфавит</h4>
+
+                    <p>
+                        Изменяй количество бит и наблюдай,
+                        сколько различных символов
+                        можно закодировать.
+                    </p>
+
+                    <div id="alphabet-demonstration"></div>
+
+                    <div class="theory-example">
+                        <h4>А если символов не ровно 32?</h4>
+
+                        <p>
+                            Допустим, кисуни придумали
+                            алфавит из 20 символов.
+                        </p>
+
+                        <p>
+                            Четыре бита позволяют составить
+                            только 16 различных кодов.
+                            Этого недостаточно.
+                        </p>
+
+                        <p>
+                            Пять бит позволяют составить
+                            32 различных кода.
+                            Этого уже достаточно.
+                        </p>
+
+                        <p>
+                            Следовательно, для кодирования
+                            одного символа необходимо
+                            минимум 5 бит.
+                        </p>
+                    </div>
+
+                    <a class="back-link" href="../powers-of-two/index.html">
+                        Повторить степени двойки →
+                    </a>
+                </article>
+
+                <article class="theory-card">
+                    <h3>4. Информационный объём сообщения</h3>
+
+                    <p>
+                        <strong>Информационный объём текста</strong> —
+                        количество информации, необходимое
+                        для представления этого текста.
+                    </p>
+
+                    <p>
+                        При равномерном кодировании
+                        информационный объём сообщения
+                        вычисляется по формуле:
+                    </p>
+
+                    <div class="theory-formula">
+                        I = K · i
+                    </div>
+
+                    <p>
+                        <strong>I</strong> — информационный объём
+                        сообщения в битах.
+                    </p>
+
+                    <p>
+                        <strong>K</strong> — количество символов
+                        в сообщении.
+                    </p>
+
+                    <p>
+                        <strong>i</strong> — информационный вес
+                        одного символа в битах.
+                    </p>
+
+                    <div class="theory-example">
+                        <h4>Запись на ноготочки 💅</h4>
+
+                        <p>
+                            Кисуня отправила своему мастеру
+                            сообщение из 64 символов.
+                            Каждый символ кодируется 16 битами.
+                        </p>
+
+                        <p>
+                            Определим информационный объём
+                            сообщения.
+                        </p>
+
+                        <div class="theory-formula">
+                            I = 64 · 16 = 1024 бит
+                        </div>
+
+                        <p>
+                            Переведём результат в байты:
+                        </p>
+
+                        <div class="theory-formula">
+                            1024 : 8 = 128 байт
+                        </div>
+
+                        <p>
+                            Ответ: 128 байт.
+                        </p>
+                    </div>
+
+                    <h4>Гламурная переписка</h4>
+
+                    <p>
+                        Напиши сообщение своему мастеру
+                        по ноготочкам и узнай его
+                        информационный объём.
+                    </p>
+
+                    <div id="message-demonstration"></div>
+
+                    <div class="theory-example">
+                        Кисуня, не забывай:
+                        пробелы и знаки препинания
+                        тоже являются символами!
+                    </div>
+                </article>
+
+                <article class="theory-card">
+                    <h3>5. Магия формул</h3>
+
+                    <p>
+                        Зная две величины из формулы
+                        информационного объёма,
+                        можно найти третью.
+                    </p>
+
+                    <h4>Находим информационный объём</h4>
+
+                    <div class="theory-formula">
+                        I = K · i
+                    </div>
+
+                    <h4>Находим количество символов</h4>
+
+                    <div class="theory-formula">
+                        K = I : i
+                    </div>
+
+                    <h4>Находим информационный вес символа</h4>
+
+                    <div class="theory-formula">
+                        i = I : K
+                    </div>
+
+                    <div id="formula-demonstration"></div>
+
+                    <div class="theory-example">
+                        <strong>Главное правило кисуни:</strong>
+
+                        <p>
+                            Перед вычислениями обязательно
+                            переведи информационный объём
+                            в биты, если вес символа
+                            указан в битах.
+                        </p>
+
+                        <a class="back-link" href="../information-units/index.html">
+                            Повторить единицы измерения →
+                        </a>
+                    </div>
+                </article>
+
+                <article class="theory-card">
+                    <h3>6. Реальные кодировки текста</h3>
+
+                    <p>
+                        <strong>Кодировка</strong> определяет,
+                        каким образом символы представляются
+                        в цифровом виде.
+                    </p>
+
+                    <h4>ASCII</h4>
+
+                    <p>
+                        Стандартная кодировка ASCII использует
+                        7 бит для представления 128 символов.
+                        На практике такие коды часто хранятся
+                        в восьмибитных байтах.
+                    </p>
+
+                    <p>
+                        В ASCII представлены латинские буквы,
+                        цифры, знаки препинания
+                        и управляющие символы.
+                    </p>
+
+                    <h4>Unicode</h4>
+
+                    <p>
+                        Unicode — международный стандарт,
+                        присваивающий символам уникальные номера.
+                        Он позволяет представлять символы
+                        множества языков, специальные знаки
+                        и эмодзи.
+                    </p>
+
+                    <h4>UTF-8</h4>
+
+                    <p>
+                        UTF-8 — один из способов кодирования
+                        символов Unicode.
+                    </p>
+
+                    <p>
+                        Для представления одной кодовой точки
+                        Unicode в UTF-8 используется
+                        от одного до четырёх байтов.
+                    </p>
+
+                    <div class="theory-example">
+                        <h4>Гламурные символы в UTF-8</h4>
+
+                        <div class="theory-formula">
+                            A — 1 байт
+                        </div>
+
+                        <div class="theory-formula">
+                            Я — 2 байта
+                        </div>
+
+                        <div class="theory-formula">
+                            ♡ — 3 байта
+                        </div>
+
+                        <div class="theory-formula">
+                            💅 — 4 байта
+                        </div>
+                    </div>
+
+                    <h4>Лаборатория гламурных кодировок</h4>
+
+                    <p>
+                        Введи собственный текст и узнай,
+                        сколько байтов занимает его
+                        представление в UTF-8.
+                    </p>
+
+                    <div id="encoding-demonstration"></div>
+
+                    <div class="theory-example">
+                        <strong>Обрати внимание!</strong>
+
+                        <p>
+                            В реальных кодировках разные символы
+                            могут занимать разное количество байтов.
+                            Некоторые видимые символы, например
+                            сложные эмодзи, состоят из нескольких
+                            кодовых точек Unicode.
+                        </p>
+
+                        <p>
+                            В школьных задачах мы используем
+                            формулу I = K · i, когда по условию
+                            все символы имеют одинаковый
+                            информационный вес.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="theory-card">
+                    <h3>7. Гламурная шпаргалочка</h3>
+
+                    <div id="text-formulas-table"></div>
+
+                    <div class="theory-example">
+                        <p>
+                            <strong>N</strong> — мощность алфавита.
+                        </p>
+
+                        <p>
+                            <strong>K</strong> — количество символов
+                            в сообщении.
+                        </p>
+
+                        <p>
+                            <strong>i</strong> — информационный вес
+                            одного символа.
+                        </p>
+
+                        <p>
+                            <strong>I</strong> — информационный
+                            объём сообщения.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="theory-card">
+                    <h3>8. Гламурные задачки</h3>
+
+                    <div class="theory-example">
+                        <h4>Приглашение на вечеринку 👑</h4>
+
+                        <p>
+                            Приглашение содержит 256 символов.
+                            Каждый символ кодируется 16 битами.
+                            Определи объём приглашения в байтах.
+                        </p>
+
+                        <p>Шаг 1. Вычисляем объём в битах.</p>
+
+                        <div class="theory-formula">
+                            256 · 16 = 4096 бит
+                        </div>
+
+                        <p>Шаг 2. Переводим в байты.</p>
+
+                        <div class="theory-formula">
+                            4096 : 8 = 512 байт
+                        </div>
+
+                        <p><strong>Ответ:</strong> 512 байт.</p>
+                    </div>
+
+                    <div class="theory-example">
+                        <h4>Гламурный блог ✨</h4>
+
+                        <p>
+                            Публикация кисуни занимает 2 Кбайт.
+                            Каждый символ кодируется 16 битами.
+                            Сколько символов содержит публикация?
+                        </p>
+
+                        <p>Шаг 1. Переводим объём в биты.</p>
+
+                        <div class="theory-formula">
+                            2 · 1024 · 8 = 16384 бит
+                        </div>
+
+                        <p>Шаг 2. Находим количество символов.</p>
+
+                        <div class="theory-formula">
+                            K = 16384 : 16 = 1024
+                        </div>
+
+                        <p><strong>Ответ:</strong> 1024 символа.</p>
+                    </div>
+
+                    <div class="theory-example">
+                        <h4>Отзыв о ноготочках 💅</h4>
+
+                        <p>
+                            Кисуня написала отзыв из 128 символов.
+                            Информационный объём отзыва
+                            составляет 256 байт.
+                            Определи информационный вес символа.
+                        </p>
+
+                        <p>Шаг 1. Переводим объём в биты.</p>
+
+                        <div class="theory-formula">
+                            256 · 8 = 2048 бит
+                        </div>
+
+                        <p>Шаг 2. Находим вес символа.</p>
+
+                        <div class="theory-formula">
+                            i = 2048 : 128 = 16 бит
+                        </div>
+
+                        <p><strong>Ответ:</strong> 16 бит.</p>
+                    </div>
+
+                    <div class="theory-example">
+                        <h4>Секретный клуб кисунь ♡</h4>
+
+                        <p>
+                            Каждый символ секретного алфавита
+                            кодируется семью битами.
+                            Какова максимальная мощность алфавита?
+                        </p>
+
+                        <div class="theory-formula">
+                            N = 2<sup>7</sup> = 128
+                        </div>
+
+                        <p><strong>Ответ:</strong> 128 символов.</p>
+                    </div>
+                </article>
+
+                <article class="theory-card">
+                    <h3>9. Гламурные конфузы</h3>
+
+                    <div class="theory-mistake">
+                        <h4>Конфуз №1. Перепутанные формулы</h4>
+
+                        <p>❌ I = K : i</p>
+                        <p>♡ I = K · i</p>
+
+                        <p>
+                            Чтобы найти объём сообщения,
+                            умножаем количество символов
+                            на информационный вес символа.
+                        </p>
+                    </div>
+
+                    <div class="theory-mistake">
+                        <h4>Конфуз №2. Потерянные пробелы</h4>
+
+                        <p>❌ «Хочу гламур!» — 11 символов</p>
+                        <p>♡ «Хочу гламур!» — 12 символов</p>
+
+                        <p>
+                            Пробел между словами и восклицательный
+                            знак тоже учитываются.
+                            Кавычки здесь обозначают границы
+                            сообщения и в него не входят.
+                        </p>
+                    </div>
+
+                    <div class="theory-mistake">
+                        <h4>Конфуз №3. Перепутанные единицы</h4>
+
+                        <p>❌ 128 · 8 = 1024 байт</p>
+                        <p>♡ 128 · 8 = 1024 бит</p>
+
+                        <p>
+                            Если вес символа указан в битах,
+                            результат умножения тоже
+                            получается в битах.
+                        </p>
+                    </div>
+
+                    <div class="theory-mistake">
+                        <h4>Конфуз №4. Мощность и длина</h4>
+
+                        <p>❌ N — количество символов сообщения</p>
+                        <p>♡ K — количество символов сообщения</p>
+
+                        <p>
+                            Мощность алфавита — количество
+                            различных доступных символов,
+                            а не длина сообщения.
+                        </p>
+                    </div>
+
+                    <div class="theory-mistake">
+                        <h4>Конфуз №5. Недостаточно кодов</h4>
+
+                        <p>❌ Для 20 символов достаточно 4 бит</p>
+                        <p>♡ Для 20 символов необходимо 5 бит</p>
+
+                        <p>
+                            Количество доступных кодов
+                            должно быть не меньше
+                            мощности алфавита.
+                        </p>
+                    </div>
+                </article>
+
+                <button id="theory-to-practice" class="result-button">
+                    Теория освоена. Время слэить! 💅
+                </button>
+
+            </div>
+
+            <div class="mode-selector text-mode-selector">
+
+                <button class="mode-button active" data-mode="volume">
+                    Объём сообщения
+                </button>
+
+                <button class="mode-button" data-mode="length">
+                    Количество символов
+                </button>
+
+                <button class="mode-button" data-mode="weight">
+                    Вес символа
+                </button>
+
+                <button class="mode-button" data-mode="alphabet">
+                    Мощность алфавита
+                </button>
+
+                <button class="mode-button" data-mode="mixed">
+                    Смешанный
+                </button>
+
+            </div>
+
+
+
+            <div id="test-progress" hidden>
+                <div class="progress-info">
+                    <span>Самопроверочка</span>
+                    <span id="progress-counter">1 / 10</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progress-fill"></div>
+                </div>
+
+                <div class="timer">
+                    ⏱ <span id="test-timer">00:00.0</span>
+                </div>
+            </div>
+
+
+            <div class="statistics">
+                <p>Верно: <span id="correct">0</span></p>
+                <p>Ошибок: <span id="incorrect">0</span></p>
+                <p>Серия: <span id="streak">0</span></p>
+            </div>
+
+            <p id="cloud-status" aria-live="polite"></p>
+            <div id="task-area">
+
+                <div class="text-question">
+
+                    <h3 id="question-title" class="text-question-title">
+                        Запись на ноготочки 💅
+                    </h3>
+
+                    <div class="question text-task" id="question">
+                        Кисуня отправила мастеру сообщение
+                        из 128 символов. Каждый символ
+                        кодируется 16 битами.
+                        Определи информационный объём
+                        сообщения в байтах.
+                    </div>
+
+                </div>
+
+                <form id="answer-form">
+
+                    <div class="text-answer-field">
+
+                        <input type="number" id="answer" placeholder="Заюш, введи ответик 💅" min="0" step="1" required
+                            autocomplete="off">
+
+                        <span id="answer-unit" class="answer-unit">
+                            байт
+                        </span>
+
+                    </div>
+
+                    <button type="submit" id="check-button">
+                        Проверить ответик ♡
+                    </button>
+
+                </form>
+
+                <p id="feedback" aria-live="polite"></p>
+                <div id="solution-panel" class="theory-example" hidden>
+
+                    <h4>Разбираем гламурную задачку ♡</h4>
+
+                    <div id="solution-content"></div>
+
+                    <button type="button" id="next-question" class="result-button">
+                        Следующая задачка →
+                    </button>
+
+                </div>
+            </div>
+
+            <div id="test-results" hidden>
+
+                <h2>Самопроверочка завершена!</h2>
+
+
+                <div id="result-hearts"></div>
+
+                <p id="result-score"></p>
+                <p id="result-time"></p>
+                <p id="record-status" aria-live="polite"></p>
+
+
+                <p id="result-message"></p>
+
+                <div id="mistakes-section">
+                    <h3>Над чем стоит поработать</h3>
+
+                    <div id="mistakes-list"></div>
+                </div>
+
+                <button id="restart-test" class="result-button">
+                    Пройти ещё раз ♡
+                </button>
+
+                <button id="return-practice" class="secondary-button">
+                    Вернуться к тренировочке
+                </button>
+
+            </div>
+
+            <div id="rating-panel" hidden>
+
+                <h2>👑 Главные кисуни кодирования текста</h2>
+
+                <p class="rating-subtitle">
+                    Зал славы абсолютного гламура
+                </p>
+
+                <p id="rating-status" aria-live="polite"></p>
+
+                <div id="rating-list"></div>
+
+                <div id="personal-record" hidden>
+
+                    <h3>Твой личный рекорд ♡</h3>
+
+                    <div id="personal-record-hearts"></div>
+
+                    <p id="personal-record-time"></p>
+
+                    <p id="personal-record-place"></p>
+
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Тренажёры по информатике</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../js/auth-storage.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

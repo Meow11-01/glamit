@@ -2059,3 +2059,914 @@ button.reset-link:hover {
         transform: none;
     }
 }
+
+/* ========================================
+   КОДИРОВАНИЕ ТЕКСТОВОЙ ИНФОРМАЦИИ
+   ======================================== */
+
+/* Режимы текстовых задач */
+
+.text-mode-selector {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 8px;
+}
+
+.text-mode-selector .mode-button {
+    min-height: 48px;
+    padding: 12px 8px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.text-mode-selector [data-mode="mixed"] {
+    grid-column: 1 / -1;
+}
+
+/* Гламурные текстовые задачи */
+
+.text-question {
+    margin: 25px 0;
+    padding: 24px;
+    background: linear-gradient(135deg,
+            #fff7fb,
+            #fdf2f8);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    text-align: left;
+}
+
+.text-question-title {
+    margin: 0 0 16px;
+    color: var(--pink);
+    font-size: 22px;
+    line-height: 1.4;
+}
+
+.question.text-task {
+    margin: 0;
+    font-size: 18px;
+    font-weight: normal;
+    line-height: 1.75;
+    overflow-wrap: break-word;
+}
+
+/* Ответ с единицей измерения */
+
+.text-answer-field {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.text-answer-field #answer {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    font-size: 22px;
+}
+
+.text-answer-field #answer::placeholder {
+    color: #b9819e;
+    font-size: 15px;
+}
+
+.answer-unit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    background: #fce7f3;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    color: #be185d;
+    font-size: 16px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Убираем второе сердечко,
+   поскольку оно уже добавляется в JS */
+
+#answer-form:has(.text-answer-field)
+#check-button::after {
+    content: none;
+}
+
+/* Секретный алфавит */
+
+.encoder-buttons,
+.alphabet-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.encoder-button,
+.alphabet-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-width: 0;
+    padding: 14px 6px;
+
+    background: linear-gradient(135deg,
+            #ffffff,
+            #fff0f6);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.encoder-button {
+    border-width: 2px;
+    font: inherit;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.encoder-button:hover:not(:disabled) {
+    background: #fce7f3;
+    border-color: var(--pink);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px #db277725;
+}
+
+.encoder-button:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.encoder-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.encoder-symbol,
+.alphabet-symbol {
+    color: var(--pink);
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+.encoder-code,
+.alphabet-code {
+    width: 100%;
+    padding: 5px 3px;
+    background: #fce7f3;
+    border-radius: 8px;
+    color: var(--text);
+    font-family: monospace;
+    font-size: 14px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* Секретное сообщение */
+
+.encoder-message {
+    margin: 20px 0;
+    padding: 16px;
+    background: #fff7fb;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.encoder-message p {
+    color: var(--text-secondary);
+    font-weight: bold;
+}
+
+.encoder-symbols {
+    min-height: 40px;
+    padding: 10px;
+    color: var(--pink);
+    font-size: 30px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.encoder-binary {
+    min-height: 40px;
+    padding: 12px;
+    background: white;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: monospace;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+#encoder-volume {
+    margin-top: 20px;
+    font-size: clamp(18px, 4vw, 26px);
+}
+
+/* Управление мощностью алфавита */
+
+#alphabet-slider {
+    display: block;
+    width: 100%;
+    margin: 15px 0 20px;
+    accent-color: var(--pink);
+    cursor: pointer;
+}
+
+#alphabet-weight {
+    color: var(--pink);
+    font-size: 22px;
+}
+
+#alphabet-formula {
+    font-size: clamp(20px, 5vw, 30px);
+}
+
+/* Гламурный мессенджер */
+
+.glam-chat {
+    margin-bottom: 20px;
+    background: #fff7fb;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: left;
+}
+
+.glam-chat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: linear-gradient(120deg,
+            #fbcfe8,
+            #f5d0fe);
+    border-bottom: 1px solid var(--border);
+}
+
+.glam-chat-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    font-size: 26px;
+}
+
+.glam-chat-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.glam-chat-contact strong {
+    color: var(--text);
+    font-size: 15px;
+}
+
+.glam-chat-contact span {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.glam-chat-messages {
+    display: flex;
+    justify-content: flex-end;
+    min-height: 120px;
+    padding: 20px 12px;
+    background-color: #fff0f6;
+    background-image:
+        radial-gradient(#f9a8d455 1px, transparent 1px);
+    background-size: 18px 18px;
+}
+
+.glam-chat-bubble {
+    align-self: flex-end;
+    max-width: 90%;
+    padding: 12px 16px;
+    background: #fbcfe8;
+    border: 1px solid var(--border);
+    border-radius: 18px 18px 4px 18px;
+    color: var(--text);
+    box-shadow: 0 3px 10px #db277715;
+}
+
+#chat-preview {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.chat-time {
+    display: block;
+    margin-top: 5px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    text-align: right;
+}
+
+/* Поля ввода текста */
+
+.glam-textarea,
+.glam-select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    outline: none;
+}
+
+.glam-textarea {
+    display: block;
+    min-height: 90px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.glam-textarea:focus,
+.glam-select:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px #fce7f3;
+}
+
+.glam-textarea::placeholder {
+    color: #b9819e;
+}
+
+.glam-select {
+    cursor: pointer;
+}
+
+.glam-chat .glam-textarea,
+.glam-chat .glam-select {
+    width: calc(100% - 24px);
+    margin: 12px;
+}
+
+.glam-chat label {
+    margin: 16px 12px 0;
+    font-size: 14px;
+}
+
+#chat-counter {
+    margin: 0 12px;
+    text-align: right;
+}
+
+/* Карточки информационных величин */
+
+.text-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.text-metric {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 16px 8px;
+    background: #fdf2f8;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.text-metric span {
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-align: center;
+}
+
+.text-metric strong {
+    color: var(--pink);
+    font-size: 26px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+#chat-formula {
+    font-size: clamp(18px, 4vw, 26px);
+    margin-bottom: 10px;
+}
+
+.text-volume {
+    padding: 12px;
+    background: linear-gradient(135deg,
+            #fbcfe8,
+            #f5d0fe);
+    border-radius: 14px;
+    color: #be185d;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Магический треугольник */
+
+.formula-triangle {
+    max-width: 320px;
+    margin: 20px auto;
+}
+
+.formula-triangle svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.triangle-part {
+    fill: #fbcfe8;
+    stroke: var(--pink);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    transition: fill 0.25s;
+}
+
+#triangle-weight {
+    fill: #f5d0fe;
+}
+
+.triangle-part.triangle-active,
+#triangle-weight.triangle-active {
+    fill: var(--pink);
+}
+
+.formula-triangle text {
+    fill: var(--text);
+    font-family: Arial, sans-serif;
+    font-size: 36px;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.formula-triangle .triangle-text-active {
+    fill: white;
+}
+
+/* Кнопки выбора формулы */
+
+.formula-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.formula-buttons button {
+    min-height: 46px;
+    padding: 12px 6px;
+    background: #fff7fb;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    color: var(--pink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.formula-buttons button:hover {
+    background: #fce7f3;
+}
+
+.formula-buttons button.formula-active {
+    background: linear-gradient(120deg,
+            #db2777,
+            #a21caf);
+    border-color: var(--pink);
+    color: white;
+}
+
+#formula-description {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Лаборатория UTF-8 */
+
+.utf-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.utf-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 16px 6px;
+    background: #fff7fb;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.utf-symbol {
+    color: var(--pink);
+    font-size: 30px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.utf-byte-blocks {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    width: 100%;
+}
+
+.utf-byte {
+    display: block;
+    flex: 0 1 12px;
+    min-width: 0;
+    height: 24px;
+    background: linear-gradient(180deg,
+            #f472b6,
+            #db2777);
+    border-radius: 4px;
+    box-shadow: 0 2px 5px #db277730;
+    cursor: help;
+}
+
+.utf-size {
+    color: #be185d;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#utf-result {
+    font-size: clamp(20px, 5vw, 28px);
+}
+
+/* Шпаргалочка по кодированию текста */
+
+.text-formulas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.text-formulas-grid .power-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 20px 10px;
+}
+
+.text-formulas-grid .power-expression {
+    color: #be185d;
+    font-size: clamp(17px, 4vw, 23px);
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.text-formulas-grid .demo-caption {
+    margin: 8px 0 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Разбор решения в тренировочке */
+
+#solution-panel {
+    margin-top: 20px;
+    padding: 20px;
+    text-align: left;
+}
+
+#solution-panel h4 {
+    margin: 0 0 16px;
+    color: #be185d;
+    font-size: 18px;
+}
+
+#solution-content {
+    counter-reset: solution-step;
+}
+
+#solution-content p {
+    position: relative;
+    margin: 10px 0;
+    padding: 10px 10px 10px 42px;
+    background: #fff7fb;
+    border-radius: 12px;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#solution-content p:not(:last-child)::before {
+    counter-increment: solution-step;
+    content: counter(solution-step);
+
+    position: absolute;
+    top: 10px;
+    left: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 25px;
+    height: 25px;
+
+    background: #fce7f3;
+    border-radius: 50%;
+    color: var(--pink);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#solution-content p:last-child {
+    padding: 12px;
+    background: #f0fdf4;
+    color: #15803d;
+    font-weight: bold;
+}
+
+#next-question {
+    margin-top: 16px;
+}
+
+/* Разбор ошибок после самопроверочки */
+
+.mistake-item:has(.test-mistake-solution) {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.mistake-item:has(.test-mistake-solution) h4 {
+    margin: 0 0 12px;
+    color: var(--pink);
+    font-size: 18px;
+}
+
+.mistake-item:has(.test-mistake-solution) .wrong-answer {
+    text-decoration: none;
+    padding: 10px;
+    background: #fef2f2;
+    border-radius: 10px;
+}
+
+.mistake-item:has(.test-mistake-solution) .right-answer {
+    padding: 10px;
+    background: #f0fdf4;
+    border-radius: 10px;
+}
+
+.test-mistake-solution {
+    margin-top: 16px;
+    padding: 16px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow-wrap: anywhere;
+}
+
+.test-mistake-solution strong {
+    color: #be185d;
+}
+
+.test-mistake-solution p {
+    margin: 8px 0;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.test-mistake-solution p:last-child {
+    margin-bottom: 0;
+    color: #15803d;
+    font-weight: bold;
+}
+
+/* Мобильная адаптация кодирования текста */
+
+@media (max-width: 600px) {
+
+    .text-mode-selector {
+        gap: 6px;
+        padding: 6px;
+    }
+
+    .text-mode-selector .mode-button {
+        font-size: 12px;
+        padding: 10px 5px;
+    }
+
+    .text-question {
+        padding: 16px;
+        margin: 20px 0;
+        border-radius: 18px;
+    }
+
+    .text-question-title {
+        font-size: 19px;
+        margin-bottom: 12px;
+    }
+
+    .question.text-task {
+        font-size: 16px;
+        line-height: 1.65;
+    }
+
+    .text-answer-field {
+        gap: 6px;
+    }
+
+    .text-answer-field #answer {
+        font-size: 18px;
+        padding: 14px 8px;
+    }
+
+    .text-answer-field #answer::placeholder {
+        font-size: 12px;
+    }
+
+    .answer-unit {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .encoder-buttons,
+    .alphabet-grid,
+    .utf-grid {
+        gap: 6px;
+    }
+
+    .encoder-button,
+    .alphabet-card,
+    .utf-card {
+        padding: 12px 4px;
+        border-radius: 12px;
+    }
+
+    .encoder-symbol,
+    .alphabet-symbol,
+    .utf-symbol {
+        font-size: 25px;
+    }
+
+    .encoder-code,
+    .alphabet-code {
+        font-size: 11px;
+    }
+
+    .encoder-message {
+        padding: 12px;
+    }
+
+    .encoder-symbols {
+        font-size: 24px;
+    }
+
+    .encoder-binary {
+        font-size: 15px;
+    }
+
+    .glam-chat-header {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .glam-chat-avatar {
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+    }
+
+    .glam-chat-contact strong {
+        font-size: 13px;
+    }
+
+    .glam-chat-bubble {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    .text-metrics {
+        gap: 8px;
+    }
+
+    .text-metric {
+        padding: 12px 6px;
+    }
+
+    .text-metric strong {
+        font-size: 22px;
+    }
+
+    .text-metric span {
+        font-size: 12px;
+    }
+
+    .formula-buttons {
+        gap: 5px;
+    }
+
+    .formula-buttons button {
+        font-size: 12px;
+        padding: 10px 4px;
+    }
+
+    .utf-byte {
+        flex-basis: 9px;
+        height: 18px;
+    }
+
+    .utf-byte-blocks {
+        gap: 2px;
+    }
+
+    .text-formulas-grid {
+        gap: 8px;
+    }
+
+    .text-formulas-grid .power-card {
+        padding: 14px 6px;
+    }
+
+    #solution-panel,
+    .mistake-item:has(.test-mistake-solution) {
+        padding: 14px;
+    }
+
+    #solution-content p,
+    .test-mistake-solution p {
+        font-size: 14px;
+    }
+
+    .test-mistake-solution {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .alphabet-grid,
+    .utf-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .text-formulas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .encoder-code {
+        font-size: 12px;
+    }
+}
+
+/* Управление с клавиатуры */
+
+.glam-textarea:focus-visible,
+.glam-select:focus-visible,
+#next-question:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 3px;
+}
+
+/* Уменьшение анимаций */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .encoder-button,
+    .triangle-part,
+    .formula-buttons button {
+        transition: none;
+    }
+
+    .encoder-button:hover:not(:disabled),
+    .encoder-button:active:not(:disabled) {
+        transform: none;
+    }
+}
+
