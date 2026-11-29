@@ -80,6 +80,14 @@ const modeButtons = document.querySelectorAll(".mode-button");
 
 const activityButtons = document.querySelectorAll(".activity-button");
 const statistics = document.querySelector(".statistics");
+const theoryPanel = document.getElementById("theory-panel");
+const modeSelector = document.querySelector(".mode-selector");
+const theoryToPractice = document.getElementById("theory-to-practice");
+
+const bitDemonstration = document.getElementById("bit-demonstration");
+const byteDemonstration = document.getElementById("byte-demonstration");
+const unitsDemonstration = document.getElementById("units-demonstration");
+const unitsTable = document.getElementById("units-table");
 
 const taskArea = document.getElementById("task-area");
 const ratingPanel = document.getElementById("rating-panel");
@@ -576,6 +584,499 @@ async function loadPersonalRecord(currentUserId, selectedMode, requestId) {
         "Твоё место в рейтинге: " + (count + 1);
 }
 
+function initBitDemonstration() {
+    bitDemonstration.innerHTML = `
+        <div class="power-demo">
+            <h4>Добавляем блёсточки? 💅</h4>
+
+            <button type="button"
+                    id="single-bit"
+                    class="bit-button"
+                    aria-pressed="false">
+            </button>
+
+            <p id="bit-message" aria-live="polite"></p>
+
+            <p class="demo-caption">
+                Нажми на сердечко, чтобы изменить
+                значение бита.
+            </p>
+
+            <div class="theory-formula">
+                Информационный объём: 1 бит
+            </div>
+        </div>
+    `;
+
+    const button = document.getElementById("single-bit");
+    const message = document.getElementById("bit-message");
+
+    let bit = 0;
+
+    function updateBit() {
+        button.innerHTML = `
+            <span class="bit-heart" aria-hidden="true">
+                ${bit === 1 ? "♥" : "♡"}
+            </span>
+            <span class="bit-value">${bit}</span>
+        `;
+
+        button.classList.toggle("bit-active", bit === 1);
+
+        button.setAttribute(
+            "aria-pressed",
+            String(bit === 1)
+        );
+
+        button.setAttribute(
+            "aria-label",
+            `Значение бита: ${bit}. Изменить значение`
+        );
+
+        message.textContent = bit === 1
+            ? "Да, хочу сиять! 💅"
+            : "Нет, сегодня без блёсточек!";
+    }
+
+    button.addEventListener("click", () => {
+        bit = 1 - bit;
+        updateBit();
+    });
+
+    updateBit();
+}
+
+function initByteDemonstration() {
+    byteDemonstration.innerHTML = `
+        <div class="power-demo">
+            <h4>Собери свой гламурный байт ♡</h4>
+
+            <div id="byte-bits"
+                 class="byte-bits"></div>
+
+            <div id="byte-combination"
+                 class="theory-formula"
+                 aria-live="polite"></div>
+
+            <div class="theory-example">
+                8 бит = 1 байт
+            </div>
+
+            <div class="demo-controls">
+                <button type="button" id="byte-clear">
+                    Обнулить
+                </button>
+
+                <button type="button" id="byte-fill">
+                    Заполнить ♥
+                </button>
+            </div>
+
+            <div class="demo-controls">
+                <button type="button"
+                        id="byte-random"
+                        class="demo-full-button">
+                    Случайный гламур ✨
+                </button>
+            </div>
+
+            <p class="demo-caption">
+                Значения меняются, а информационный
+                объём остаётся прежним.
+            </p>
+        </div>
+    `;
+
+    const container = document.getElementById("byte-bits");
+    const combination =
+        document.getElementById("byte-combination");
+
+    const bits = new Array(8).fill(0);
+    const buttons = [];
+
+    function updateByte() {
+        buttons.forEach((button, index) => {
+            const bit = bits[index];
+
+            button.innerHTML = `
+                <span class="bit-heart" aria-hidden="true">
+                    ${bit === 1 ? "♥" : "♡"}
+                </span>
+                <span class="bit-value">${bit}</span>
+            `;
+
+            button.classList.toggle(
+                "bit-active",
+                bit === 1
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(bit === 1)
+            );
+
+            button.setAttribute(
+                "aria-label",
+                `Бит ${index + 1}: ${bit}. Изменить значение`
+            );
+        });
+
+        combination.textContent = bits.join(" ");
+    }
+
+    for (let i = 0; i < 8; i++) {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "bit-button";
+
+        button.addEventListener("click", () => {
+            bits[i] = 1 - bits[i];
+            updateByte();
+        });
+
+        buttons.push(button);
+        container.appendChild(button);
+    }
+
+    document.getElementById("byte-clear")
+        .addEventListener("click", () => {
+            bits.fill(0);
+            updateByte();
+        });
+
+    document.getElementById("byte-fill")
+        .addEventListener("click", () => {
+            bits.fill(1);
+            updateByte();
+        });
+
+    document.getElementById("byte-random")
+        .addEventListener("click", () => {
+            for (let i = 0; i < bits.length; i++) {
+                bits[i] = Math.random() < 0.5 ? 0 : 1;
+            }
+
+            updateByte();
+        });
+
+    updateByte();
+}
+
+function initUnitsDemonstration() {
+    const options = UNITS.map((unit, index) => `
+        <option value="${index}">
+            ${unit.name}
+        </option>
+    `).join("");
+
+    unitsDemonstration.innerHTML = `
+        <div class="power-demo">
+
+            <div id="units-ladder"
+                 class="units-ladder"></div>
+
+            <div class="units-inputs">
+
+                <label for="units-amount">
+                    Исходное количество
+                </label>
+
+                <input type="number"
+                       id="units-amount"
+                       min="0"
+                       max="1000000"
+                       step="1"
+                       value="2">
+
+                <div class="units-selectors">
+                    <div>
+                        <label for="units-from">
+                            Из чего
+                        </label>
+
+                        <select id="units-from">
+                            ${options}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="units-to">
+                            Во что
+                        </label>
+
+                        <select id="units-to">
+                            ${options}
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+            <p id="units-direction"></p>
+
+            <div id="units-steps"></div>
+
+            <div id="units-result"
+                 class="theory-formula"
+                 aria-live="polite"></div>
+
+        </div>
+    `;
+
+    const ladder = document.getElementById("units-ladder");
+    const amount = document.getElementById("units-amount");
+    const from = document.getElementById("units-from");
+    const to = document.getElementById("units-to");
+
+    const direction =
+        document.getElementById("units-direction");
+
+    const steps = document.getElementById("units-steps");
+    const result = document.getElementById("units-result");
+
+    from.value = "2";
+    to.value = "0";
+
+    function formatNumber(value) {
+        return value.toLocaleString("ru-RU", {
+            maximumFractionDigits: 33
+        });
+    }
+
+    function updateUnits() {
+        const source = Number(from.value);
+        const target = Number(to.value);
+
+        ladder.replaceChildren();
+        steps.replaceChildren();
+
+        for (let i = UNITS.length - 1; i >= 0; i--) {
+            const node = document.createElement("div");
+
+            node.className = "unit-node";
+            node.textContent = UNITS[i].name;
+
+            if (
+                i >= Math.min(source, target) &&
+                i <= Math.max(source, target)
+            ) {
+                node.classList.add("unit-node-path");
+            }
+
+            if (i === source) {
+                node.classList.add("unit-node-selected");
+                node.textContent += " — старт";
+            }
+
+            if (i === target) {
+                node.classList.add("unit-node-selected");
+                node.textContent += " — финиш";
+            }
+
+            ladder.appendChild(node);
+
+            if (i > 0) {
+                const factor = 2 ** (
+                    UNITS[i].power - UNITS[i - 1].power
+                );
+
+                const arrows = document.createElement("div");
+
+                arrows.className = "unit-arrows";
+
+                const down = document.createElement("span");
+                const up = document.createElement("span");
+
+                down.textContent = `↓ × ${factor}`;
+                up.textContent = `↑ : ${factor}`;
+
+                if (
+                    source > target &&
+                    i <= source &&
+                    i > target
+                ) {
+                    down.classList.add("unit-arrow-active");
+                }
+
+                if (
+                    source < target &&
+                    i <= target &&
+                    i > source
+                ) {
+                    up.classList.add("unit-arrow-active");
+                }
+
+                arrows.append(down, up);
+                ladder.appendChild(arrows);
+            }
+        }
+
+        const initialValue = Number(amount.value);
+
+        if (
+            amount.value.trim() === "" ||
+            !Number.isSafeInteger(initialValue) ||
+            initialValue < 0 ||
+            initialValue > 1000000
+        ) {
+            direction.textContent =
+                "Заюш, введи целое число от 0 до 1 000 000! ♡";
+
+            result.textContent = "—";
+            return;
+        }
+
+        if (source > target) {
+            direction.textContent =
+                "В меньшие единицы — умножаем! ♡";
+        } else if (source < target) {
+            direction.textContent =
+                "В большие единицы — делим! ♡";
+        } else {
+            direction.textContent =
+                "Единица не изменилась. Перевод не требуется.";
+        }
+
+        let currentValue = initialValue;
+        let currentUnit = source;
+        let stepNumber = 1;
+
+        while (currentUnit !== target) {
+            const nextUnit = currentUnit > target
+                ? currentUnit - 1
+                : currentUnit + 1;
+
+            const difference =
+                UNITS[currentUnit].power -
+                UNITS[nextUnit].power;
+
+            const factor = 2 ** Math.abs(difference);
+
+            const nextValue = difference > 0
+                ? currentValue * factor
+                : currentValue / factor;
+
+            const step = document.createElement("div");
+
+            step.className = "unit-step";
+
+            const heading = document.createElement("strong");
+
+            heading.textContent =
+                `Шаг ${stepNumber}. ` +
+                `${UNITS[currentUnit].name} → ` +
+                `${UNITS[nextUnit].name}`;
+
+            const calculation = document.createElement("p");
+
+            calculation.textContent =
+                `${formatNumber(currentValue)} ` +
+                `${difference > 0 ? "·" : ":"} ` +
+                `${factor} = ` +
+                `${formatNumber(nextValue)} ` +
+                `${UNITS[nextUnit].name}`;
+
+            step.append(heading, calculation);
+            steps.appendChild(step);
+
+            currentValue = nextValue;
+            currentUnit = nextUnit;
+            stepNumber++;
+        }
+
+        result.textContent =
+            `${formatNumber(initialValue)} ` +
+            `${UNITS[source].name} = ` +
+            `${formatNumber(currentValue)} ` +
+            `${UNITS[target].name}`;
+    }
+
+    amount.addEventListener("input", updateUnits);
+    from.addEventListener("change", updateUnits);
+    to.addEventListener("change", updateUnits);
+
+    updateUnits();
+}
+
+function initUnitsTable() {
+    unitsTable.replaceChildren();
+
+    const grid = document.createElement("div");
+
+    grid.className = "units-table-grid";
+
+    for (let i = 1; i < UNITS.length; i++) {
+        const factor = 2 ** (
+            UNITS[i].power - UNITS[i - 1].power
+        );
+
+        const card = document.createElement("div");
+
+        card.className = "power-card unit-table-card";
+
+        if (i === 1) {
+            card.classList.add("power-card-important");
+        }
+
+        const heading = document.createElement("div");
+
+        heading.className = "power-expression";
+
+        heading.textContent =
+            `1 ${UNITS[i].name}`;
+
+        const value = document.createElement("div");
+
+        value.className = "power-value";
+
+        value.textContent =
+            `${factor} ${UNITS[i - 1].name}`;
+
+        const reverse = document.createElement("p");
+
+        reverse.className = "demo-caption";
+
+        reverse.textContent =
+            `${factor} ${UNITS[i - 1].name} = ` +
+            `1 ${UNITS[i].name}`;
+
+        card.append(heading, value, reverse);
+        grid.appendChild(card);
+    }
+
+    unitsTable.appendChild(grid);
+
+    const note = document.createElement("div");
+
+    note.className = "theory-example";
+
+    note.textContent =
+        "Кисуня, не забывай: между битом и байтом " +
+        "используем число 8, а между остальными " +
+        "соседними единицами — 1024. ♡";
+
+    unitsTable.appendChild(note);
+}
+
+function showTheory() {
+    stopTimer();
+
+    attemptId = null;
+    ratingRequestId++;
+
+    cloudStatus.textContent = "";
+
+    modeSelector.hidden = true;
+    statistics.hidden = true;
+    testProgress.hidden = true;
+    taskArea.hidden = true;
+    testResults.hidden = true;
+    ratingPanel.hidden = true;
+
+    theoryPanel.hidden = false;
+}
+
 function showRating() {
     stopTimer();
 
@@ -644,7 +1145,12 @@ function changeActivity(newActivity) {
         );
     });
 
-    if (activity === "test") {
+    theoryPanel.hidden = activity !== "theory";
+    modeSelector.hidden = activity === "theory";
+
+    if (activity === "theory") {
+        showTheory();
+    } else if (activity === "test") {
         startTest();
     } else if (activity === "rating") {
         showRating();
@@ -939,7 +1445,12 @@ activityButtons.forEach(button => {
 
 modeButtons.forEach(button => {
     button.addEventListener("click", () => {
-        if (busy || mode === button.dataset.mode || !confirmLeaveTest()) {
+        if (
+            busy ||
+            activity === "theory" ||
+            mode === button.dataset.mode ||
+            !confirmLeaveTest()
+        ) {
             return;
         }
 
@@ -971,6 +1482,10 @@ returnPractice.addEventListener("click", () => {
     changeActivity("practice");
 });
 
+theoryToPractice.addEventListener("click", () => {
+    changeActivity("practice");
+});
+
 answerForm.addEventListener("submit", checkAnswer);
 
 window.addEventListener("beforeunload", event => {
@@ -979,5 +1494,10 @@ window.addEventListener("beforeunload", event => {
         event.returnValue = "";
     }
 });
+
+initBitDemonstration();
+initByteDemonstration();
+initUnitsDemonstration();
+initUnitsTable();
 
 generateQuestion();

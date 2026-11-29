@@ -1184,3 +1184,878 @@ button.reset-link:hover {
 #reset-form[hidden] {
     display: none;
 }
+
+[hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   ГЛАМУРНАЯ ТЕОРИЯ
+   ======================================== */
+
+.theory-panel {
+    margin-top: 25px;
+    text-align: left;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+}
+
+.theory-panel>h2 {
+    margin: 0 0 12px;
+    color: var(--pink);
+    font-size: 28px;
+    text-align: center;
+}
+
+.theory-intro {
+    margin: 0 0 25px;
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 16px;
+}
+
+.theory-card {
+    margin-bottom: 20px;
+    padding: 24px;
+    background: linear-gradient(135deg,
+            #ffffff,
+            #fff7fb);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 5px 18px #db277710;
+}
+
+.theory-card h3 {
+    margin: 0 0 16px;
+    color: var(--pink);
+    font-size: 21px;
+    line-height: 1.35;
+}
+
+.theory-card h4 {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-size: 17px;
+}
+
+.theory-card p {
+    margin: 12px 0;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.theory-card strong {
+    color: #be185d;
+}
+
+/* Формулы */
+
+.theory-formula {
+    margin: 18px 0;
+    padding: 18px 12px;
+    background: linear-gradient(120deg,
+            #fce7f3,
+            #f5e8ff);
+    border-radius: 16px;
+    color: var(--pink);
+    font-size: clamp(20px, 5vw, 28px);
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.theory-formula sup {
+    font-size: 0.65em;
+}
+
+/* Гламурные примеры */
+
+.theory-example {
+    margin: 18px 0 0;
+    padding: 16px;
+    background: #fce7f3;
+    border-left: 4px solid var(--pink);
+    border-radius: 4px 14px 14px 4px;
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.theory-example p:last-child {
+    margin-bottom: 0;
+}
+
+/* Интерактивная магия удвоения */
+
+.power-demo {
+    margin-top: 20px;
+    padding: 20px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    text-align: center;
+}
+
+.power-demo .theory-formula {
+    margin-top: 0;
+    font-size: 32px;
+}
+
+#demo-expanded {
+    color: var(--text-secondary);
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.demo-hearts {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 5px;
+    max-width: 380px;
+    margin: 20px auto;
+    padding: 15px 10px;
+    background: #fff0f6;
+    border-radius: 18px;
+}
+
+.demo-heart {
+    color: #ec4899;
+    font-size: clamp(14px, 4vw, 28px);
+    line-height: 1.2;
+    text-align: center;
+    text-shadow: 0 2px 6px #db277730;
+    animation: demo-heart-appear 0.25s ease both;
+}
+
+@keyframes demo-heart-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#demo-count {
+    color: var(--pink);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.power-demo label {
+    display: block;
+    margin: 20px 0 10px;
+    color: var(--text);
+    font-weight: bold;
+}
+
+#demo-exponent {
+    color: var(--pink);
+    font-size: 22px;
+}
+
+#demo-slider {
+    display: block;
+    width: 100%;
+    margin: 15px 0 20px;
+    accent-color: var(--pink);
+    cursor: pointer;
+}
+
+.demo-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.demo-controls button {
+    min-height: 48px;
+    padding: 12px 8px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: linear-gradient(120deg,
+            #db2777,
+            #a21caf);
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.demo-controls button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px #db277740;
+}
+
+.demo-controls button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.power-demo .demo-caption {
+    margin-bottom: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* Таблица степеней двойки */
+
+.powers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.power-card {
+    padding: 18px 8px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.power-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--pink);
+    box-shadow: 0 5px 15px #db277720;
+}
+
+.power-expression {
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+    font-size: 20px;
+}
+
+.power-value {
+    color: var(--pink);
+    font-size: 28px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.power-card-important {
+    background: linear-gradient(135deg,
+            #fbcfe8,
+            #f5d0fe);
+    border: 2px solid #ec4899;
+}
+
+.power-card-important::after {
+    content: "♡";
+    display: block;
+    margin-top: 5px;
+    color: var(--pink);
+    font-size: 18px;
+}
+
+/* Разбор типичных ошибок */
+
+.theory-mistake {
+    margin: 15px 0;
+    padding: 16px;
+    background: #fff0f6;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.theory-mistake h4 {
+    color: #be185d;
+}
+
+.theory-mistake p:nth-of-type(1) {
+    padding: 10px 12px;
+    background: #fef2f2;
+    border-radius: 10px;
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+.theory-mistake p:nth-of-type(2) {
+    padding: 10px 12px;
+    background: #f0fdf4;
+    border-radius: 10px;
+    color: #15803d;
+    font-weight: bold;
+}
+
+.theory-mistake p:last-child {
+    margin-bottom: 0;
+}
+
+/* Переход к тренировочке */
+
+#theory-to-practice {
+    margin-top: 5px;
+    padding: 18px;
+    transition: 0.2s;
+}
+
+#theory-to-practice:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px #db277740;
+}
+
+.theory-panel button:focus-visible,
+.theory-panel input:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 3px;
+}
+
+/* Мобильная адаптация теории */
+
+@media (max-width: 600px) {
+
+    .activity-selector:has([data-activity="theory"]) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .activity-selector:has([data-activity="theory"]) .activity-button {
+        min-height: 48px;
+        padding: 12px 6px;
+        font-size: 13px;
+    }
+
+    .theory-panel {
+        margin-top: 20px;
+    }
+
+    .theory-panel>h2 {
+        font-size: 24px;
+    }
+
+    .theory-intro {
+        font-size: 14px;
+    }
+
+    .theory-card {
+        padding: 15px;
+        border-radius: 18px;
+        margin-bottom: 15px;
+    }
+
+    .theory-card h3 {
+        font-size: 19px;
+    }
+
+    .theory-card h4 {
+        font-size: 16px;
+    }
+
+    .theory-card p {
+        font-size: 14px;
+    }
+
+    .theory-formula {
+        padding: 14px 8px;
+        font-size: 21px;
+    }
+
+    .theory-example,
+    .theory-mistake {
+        padding: 12px;
+    }
+
+    .power-demo {
+        padding: 12px;
+    }
+
+    .power-demo .theory-formula {
+        font-size: 26px;
+    }
+
+    .demo-hearts {
+        gap: 3px;
+        padding: 12px 5px;
+    }
+
+    .demo-controls {
+        gap: 6px;
+    }
+
+    .demo-controls button {
+        font-size: 12px;
+    }
+
+    .powers-grid {
+        gap: 8px;
+    }
+
+    .power-card {
+        padding: 12px 4px;
+        border-radius: 12px;
+    }
+
+    .power-expression {
+        font-size: 17px;
+    }
+
+    .power-value {
+        font-size: 23px;
+    }
+
+    #theory-to-practice {
+        padding: 14px 8px;
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .demo-heart {
+        animation: none;
+    }
+
+    .power-card,
+    .demo-controls button,
+    #theory-to-practice {
+        transition: none;
+    }
+
+    .power-card:hover,
+    .demo-controls button:hover:not(:disabled),
+    #theory-to-practice:hover {
+        transform: none;
+    }
+}
+
+.mode-selector[hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   ЕДИНИЦЫ ИЗМЕРЕНИЯ ИНФОРМАЦИИ
+   ======================================== */
+
+/* Гламурный бит */
+
+.bit-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    min-width: 0;
+    padding: 12px 4px;
+
+    background: #fff7fb;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+
+    color: var(--text);
+    font: inherit;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.bit-button:hover {
+    border-color: var(--pink);
+    box-shadow: 0 4px 12px #db277725;
+}
+
+.bit-button:active {
+    transform: scale(0.95);
+}
+
+.bit-button.bit-active {
+    background: linear-gradient(135deg,
+            #fbcfe8,
+            #f5d0fe);
+    border-color: var(--pink);
+}
+
+.bit-heart {
+    color: var(--pink);
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.bit-value {
+    font-size: 18px;
+    line-height: 1.2;
+}
+
+#single-bit {
+    width: 110px;
+    height: 110px;
+    margin: 20px auto;
+    border-radius: 24px;
+}
+
+#single-bit .bit-heart {
+    font-size: 48px;
+}
+
+#single-bit .bit-value {
+    font-size: 24px;
+}
+
+#bit-message {
+    color: var(--pink);
+    font-weight: bold;
+}
+
+#bit-demonstration .theory-formula {
+    margin-top: 20px;
+    font-size: 20px;
+}
+
+
+/* Гламурный байт */
+
+.byte-bits {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+    margin: 20px 0;
+}
+
+.byte-bits .bit-button {
+    min-height: 76px;
+}
+
+#byte-combination {
+    font-size: clamp(18px, 4vw, 28px);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+}
+
+#byte-demonstration .theory-example {
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+#byte-demonstration .demo-controls {
+    margin-top: 10px;
+}
+
+.demo-full-button {
+    grid-column: 1 / -1;
+}
+
+/* Гламурная лестница */
+
+.units-ladder {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 340px;
+    margin: 0 auto 25px;
+}
+
+.unit-node {
+    padding: 14px 10px;
+    background: #fff7fb;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    color: var(--text);
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.unit-node-path {
+    background: #fce7f3;
+    border-color: #f472b6;
+}
+
+.unit-node-selected {
+    background: linear-gradient(135deg,
+            #fbcfe8,
+            #f5d0fe);
+    border-color: var(--pink);
+    color: #be185d;
+    box-shadow: 0 4px 12px #db277720;
+}
+
+.unit-arrows {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 12px;
+}
+
+.unit-arrows span {
+    flex: 1;
+    padding: 5px 8px;
+    border-radius: 10px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    text-align: center;
+}
+
+.unit-arrows .unit-arrow-active {
+    background: #fce7f3;
+    color: #be185d;
+    font-weight: bold;
+}
+
+/* Управление гламурной лестницей */
+
+.units-inputs {
+    padding: 18px;
+    background: #fff7fb;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    text-align: left;
+}
+
+.units-inputs label {
+    margin: 0 0 8px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.units-inputs input,
+.units-inputs select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 10px;
+
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+
+    outline: none;
+    transition: 0.2s;
+}
+
+.units-inputs input {
+    text-align: center;
+    font-weight: bold;
+}
+
+.units-inputs select {
+    cursor: pointer;
+}
+
+.units-inputs input:focus,
+.units-inputs select:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px #fce7f3;
+}
+
+.units-selectors {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.units-selectors>div {
+    min-width: 0;
+}
+
+#units-direction {
+    margin: 20px 0;
+    color: var(--pink);
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Пошаговый перевод единиц */
+
+#units-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.unit-step {
+    padding: 14px;
+    background: #fff0f6;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--pink);
+    border-radius: 12px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.unit-step strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #be185d;
+    font-size: 15px;
+}
+
+.unit-step p {
+    margin: 0;
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+}
+
+#units-result {
+    margin: 20px 0 0;
+    font-size: clamp(18px, 4vw, 26px);
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Гламурная шпаргалочка */
+
+.units-table-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.unit-table-card {
+    padding: 20px 10px;
+    min-width: 0;
+}
+
+.unit-table-card .power-expression {
+    font-size: 18px;
+}
+
+.unit-table-card .power-value {
+    font-size: clamp(18px, 4vw, 25px);
+    overflow-wrap: anywhere;
+}
+
+.unit-table-card .demo-caption {
+    margin: 10px 0 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* Мобильная адаптация единиц измерения */
+
+@media (max-width: 600px) {
+
+    .byte-bits {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .byte-bits .bit-button {
+        min-height: 65px;
+        padding: 8px 4px;
+    }
+
+    .bit-heart {
+        font-size: 26px;
+    }
+
+    .bit-value {
+        font-size: 16px;
+    }
+
+    #single-bit {
+        width: 100px;
+        height: 100px;
+    }
+
+    #byte-combination {
+        letter-spacing: 1px;
+        font-size: 20px;
+    }
+
+    .unit-node {
+        padding: 12px 8px;
+        font-size: 16px;
+    }
+
+    .unit-arrows {
+        gap: 6px;
+    }
+
+    .unit-arrows span {
+        font-size: 13px;
+        padding: 5px 4px;
+    }
+
+    .units-inputs {
+        padding: 12px;
+    }
+
+    .units-selectors {
+        gap: 8px;
+    }
+
+    .units-inputs select {
+        padding: 10px 6px;
+    }
+
+    .unit-step {
+        padding: 12px 10px;
+    }
+
+    .unit-step strong,
+    .unit-step p {
+        font-size: 14px;
+    }
+
+    #units-result {
+        font-size: 20px;
+    }
+
+    .units-table-grid {
+        gap: 8px;
+    }
+
+    .unit-table-card {
+        padding: 14px 6px;
+    }
+
+    .unit-table-card .power-expression {
+        font-size: 16px;
+    }
+
+    .unit-table-card .power-value {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .units-selectors {
+        grid-template-columns: 1fr;
+    }
+
+    .units-table-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Управление с клавиатуры */
+
+.theory-panel select:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 3px;
+}
+
+/* Отключение лишних анимаций */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .bit-button,
+    .unit-node,
+    .units-inputs input,
+    .units-inputs select {
+        transition: none;
+    }
+
+    .bit-button:active {
+        transform: none;
+    }
+}

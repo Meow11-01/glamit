@@ -52,6 +52,11 @@ const modeButtons = document.querySelectorAll(".mode-button");
 
 const activityButtons = document.querySelectorAll(".activity-button");
 const statistics = document.querySelector(".statistics");
+const theoryPanel = document.getElementById("theory-panel");
+const modeSelector = document.querySelector(".mode-selector");
+const theoryToPractice = document.getElementById("theory-to-practice");
+const powerDemonstration = document.getElementById("power-demonstration");
+const powersTable = document.getElementById("powers-table");
 
 const taskArea = document.getElementById("task-area");
 const ratingPanel = document.getElementById("rating-panel");
@@ -546,6 +551,183 @@ async function loadPersonalRecord(currentUserId, selectedMode, requestId) {
         "Твоё место в рейтинге: " + (count + 1);
 }
 
+function initPowerDemonstration() {
+    powerDemonstration.innerHTML = `
+        <div class="power-demo">
+
+            <div id="demo-formula"
+                 class="theory-formula"></div>
+
+            <p id="demo-expanded"></p>
+
+            <div id="demo-hearts"
+                 class="demo-hearts"
+                 aria-hidden="true"></div>
+
+            <p id="demo-count"
+               aria-live="polite"></p>
+
+            <label for="demo-slider">
+                Показатель степени:
+                <strong id="demo-exponent">3</strong>
+            </label>
+
+            <input type="range"
+                   id="demo-slider"
+                   min="0"
+                   max="12"
+                   step="1"
+                   value="3">
+
+            <div class="demo-controls">
+                <button type="button" id="demo-minus">
+                    Разделить на 2
+                </button>
+
+                <button type="button" id="demo-plus">
+                    Удвоить ♡
+                </button>
+            </div>
+
+            <p class="demo-caption">
+                Больше показатель — больше гламура!
+            </p>
+
+        </div>
+    `;
+
+    const slider = document.getElementById("demo-slider");
+    const formula = document.getElementById("demo-formula");
+    const expanded = document.getElementById("demo-expanded");
+    const hearts = document.getElementById("demo-hearts");
+    const count = document.getElementById("demo-count");
+    const exponentDisplay =
+        document.getElementById("demo-exponent");
+
+    const minus = document.getElementById("demo-minus");
+    const plus = document.getElementById("demo-plus");
+
+    function updateDemonstration() {
+        const power = Number(slider.value);
+        const value = 2 ** power;
+
+        exponentDisplay.textContent = power;
+
+        formula.innerHTML =
+            `2<sup>${power}</sup> = ${value}`;
+
+        expanded.textContent = power === 0
+            ? "Нулевая степень равна единице."
+            : Array(power).fill("2").join(" · ")
+            + " = " + value;
+
+        hearts.replaceChildren();
+
+        const visibleHearts = Math.min(value, 64);
+
+        for (let i = 0; i < visibleHearts; i++) {
+            const heart = document.createElement("span");
+
+            heart.className = "demo-heart";
+            heart.textContent = "♥";
+
+            hearts.appendChild(heart);
+        }
+
+        count.textContent = value <= 64
+            ? `Количество сердечек: ${value}`
+            : `Всего сердечек: ${value}. ` +
+            "На схеме показаны первые 64.";
+
+        minus.disabled = power === 0;
+        plus.disabled = power === 12;
+    }
+
+    slider.addEventListener("input", updateDemonstration);
+
+    minus.addEventListener("click", () => {
+        slider.value = Math.max(
+            0, Number(slider.value) - 1
+        );
+
+        updateDemonstration();
+    });
+
+    plus.addEventListener("click", () => {
+        slider.value = Math.min(
+            12, Number(slider.value) + 1
+        );
+
+        updateDemonstration();
+    });
+
+    updateDemonstration();
+}
+
+function initPowersTable() {
+    powersTable.replaceChildren();
+
+    const grid = document.createElement("div");
+
+    grid.className = "powers-grid";
+
+    for (let power = 0; power <= 12; power++) {
+        const card = document.createElement("div");
+
+        card.className = "power-card";
+
+        if ([0, 3, 10].includes(power)) {
+            card.classList.add("power-card-important");
+        }
+
+        const expression = document.createElement("div");
+
+        expression.className = "power-expression";
+
+        expression.innerHTML = `2<sup>${power}</sup>`;
+
+        const value = document.createElement("div");
+
+        value.className = "power-value";
+        value.textContent = 2 ** power;
+
+        card.append(expression, value);
+        grid.appendChild(card);
+    }
+
+    powersTable.appendChild(grid);
+
+    const note = document.createElement("p");
+
+    note.className = "theory-example";
+
+    note.textContent =
+        "Особенно запомни нулевую, третью " +
+        "и десятую степени двойки. " +
+        "Они ещё пригодятся при изучении " +
+        "единиц измерения информации! ♡";
+
+    powersTable.appendChild(note);
+}
+
+function showTheory() {
+    stopTimer();
+
+    attemptId = null;
+    ratingRequestId++;
+
+    cloudStatus.textContent = "";
+
+    modeSelector.hidden = true;
+    statistics.hidden = true;
+    testProgress.hidden = true;
+    taskArea.hidden = true;
+    testResults.hidden = true;
+    ratingPanel.hidden = true;
+
+    theoryPanel.hidden = false;
+}
+
 function showRating() {
     stopTimer();
 
@@ -614,7 +796,12 @@ function changeActivity(newActivity) {
         );
     });
 
-    if (activity === "test") {
+    theoryPanel.hidden = activity !== "theory";
+    modeSelector.hidden = activity === "theory";
+
+    if (activity === "theory") {
+        showTheory();
+    } else if (activity === "test") {
         startTest();
     } else if (activity === "rating") {
         showRating();
@@ -909,7 +1096,12 @@ activityButtons.forEach(button => {
 
 modeButtons.forEach(button => {
     button.addEventListener("click", () => {
-        if (busy || mode === button.dataset.mode || !confirmLeaveTest()) {
+        if (
+            busy ||
+            activity === "theory" ||
+            mode === button.dataset.mode ||
+            !confirmLeaveTest()
+        ) {
             return;
         }
 
@@ -941,6 +1133,10 @@ returnPractice.addEventListener("click", () => {
     changeActivity("practice");
 });
 
+theoryToPractice.addEventListener("click", () => {
+    changeActivity("practice");
+});
+
 answerForm.addEventListener("submit", checkAnswer);
 
 window.addEventListener("beforeunload", event => {
@@ -949,5 +1145,8 @@ window.addEventListener("beforeunload", event => {
         event.returnValue = "";
     }
 });
+
+initPowerDemonstration();
+initPowersTable();
 
 generateQuestion();
