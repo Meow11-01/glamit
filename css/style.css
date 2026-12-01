@@ -2149,8 +2149,7 @@ button.reset-link:hover {
 /* Убираем второе сердечко,
    поскольку оно уже добавляется в JS */
 
-#answer-form:has(.text-answer-field)
-#check-button::after {
+#answer-form:has(.text-answer-field) #check-button::after {
     content: none;
 }
 
@@ -2970,3 +2969,455 @@ button.reset-link:hover {
     }
 }
 
+/* Режимы тренажёра кодирования изображений */
+
+.image-mode-selector {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.image-mode-selector .mode-button {
+    width: 100%;
+    min-height: 48px;
+    white-space: normal;
+    line-height: 1.3;
+}
+
+.image-mode-selector[hidden] {
+    display: none;
+}
+
+@media (max-width: 400px) {
+    .image-mode-selector {
+        gap: 8px;
+    }
+
+    .image-mode-selector .mode-button {
+        font-size: 13px;
+        padding: 10px 6px;
+    }
+}
+
+/* Интерактивное кодирование изображений */
+
+.image-volume-demo {
+    min-width: 0;
+}
+
+.pixel-preview {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    margin: 15px 0;
+    background: #fff0f6;
+    border: 1px solid #f9a8d4;
+    border-radius: 18px;
+}
+
+#glam-pixel-canvas {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    image-rendering: pixelated;
+    outline: 1px solid #f9a8d4;
+    cursor: crosshair;
+}
+
+.image-dimension-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.image-volume-demo label {
+    display: block;
+    margin: 12px 0 8px;
+    font-weight: 600;
+}
+
+.image-volume-demo input[type="range"] {
+    width: 100%;
+    accent-color: #db2777;
+}
+
+#image-colors {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #f9a8d4;
+    border-radius: 12px;
+    font-size: 16px;
+    background: white;
+    color: #831843;
+}
+
+.image-palette {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.image-palette-swatch {
+    min-width: 0;
+    padding: 5px;
+    background: white;
+    border: 1px solid #f9a8d4;
+    border-radius: 10px;
+}
+
+.image-palette-color {
+    height: 40px;
+    border: 1px solid #fbcfe8;
+    border-radius: 6px;
+}
+
+.image-palette-code {
+    display: block;
+    margin-top: 5px;
+    font-family: monospace;
+    font-size: 11px;
+    color: #831843;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+#pixel-inspector {
+    overflow-wrap: anywhere;
+}
+
+.image-volume-demo .text-metric strong {
+    overflow-wrap: anywhere;
+}
+
+.image-volume-demo [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 400px) {
+
+    .image-palette {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .image-dimension-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .pixel-preview {
+        padding: 10px;
+    }
+
+}
+
+/* Гламурная лаборатория цвета */
+
+.color-lab {
+    min-width: 0;
+}
+
+.color-model-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.color-model-buttons button {
+    min-width: 0;
+    padding: 12px 5px;
+    border: 1px solid #f9a8d4;
+    border-radius: 12px;
+    background: white;
+    color: #be185d;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.color-model-buttons .color-model-active {
+    background: linear-gradient(135deg,
+            #db2777,
+            #a855f7);
+    color: white;
+    border-color: transparent;
+}
+
+.color-model-description {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 12px;
+    background: #fce7f3;
+    color: #831843;
+    line-height: 1.5;
+}
+
+.color-mixing-preview {
+    margin: 15px 0;
+    border: 1px solid #f9a8d4;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff0f6;
+}
+
+#color-mixing-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 420px;
+    margin: 0 auto;
+    cursor: crosshair;
+}
+
+.color-component {
+    padding: 12px;
+    margin: 10px 0;
+    background: white;
+    border: 1px solid #fbcfe8;
+    border-radius: 12px;
+}
+
+.color-component-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.color-component-header label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #831843;
+}
+
+.color-component-header strong {
+    color: #be185d;
+    font-variant-numeric: tabular-nums;
+}
+
+.color-component input[type="range"] {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+.color-result-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 110px;
+    margin: 15px 0;
+    border: 1px solid #f9a8d4;
+    border-radius: 16px;
+    font-family: monospace;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+#color-result-values {
+    overflow-wrap: anywhere;
+}
+
+.color-presets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.color-preset {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 8px;
+    background: white;
+    border: 1px solid #f9a8d4;
+    border-radius: 12px;
+    color: #831843;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.color-preset-sample {
+    display: block;
+    width: 100%;
+    height: 45px;
+    border: 1px solid #fbcfe8;
+    border-radius: 8px;
+}
+
+.color-preset:hover {
+    border-color: #db2777;
+    background: #fff0f6;
+}
+
+.color-challenge {
+    margin-top: 20px;
+}
+
+.color-challenge-target {
+    width: 100%;
+    height: 65px;
+    box-sizing: border-box;
+    margin: 12px 0;
+    border: 1px solid #f9a8d4;
+    border-radius: 12px;
+}
+
+.color-challenge-success {
+    color: #15803d;
+    font-weight: 700;
+}
+
+.color-challenge-error {
+    color: #be185d;
+    font-weight: 600;
+}
+
+.color-lab button:focus-visible,
+.color-lab input:focus-visible {
+    outline: 3px solid #c084fc;
+    outline-offset: 3px;
+}
+
+
+/* Таблица глубины кодирования */
+
+.image-depth-table-wrapper {
+    overflow-x: auto;
+    margin: 15px 0;
+    border: 1px solid #f9a8d4;
+    border-radius: 14px;
+}
+
+.image-depth-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    font-variant-numeric: tabular-nums;
+}
+
+.image-depth-table th,
+.image-depth-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #fbcfe8;
+}
+
+.image-depth-table th {
+    background: #fce7f3;
+    color: #9d174d;
+}
+
+.image-depth-table td {
+    color: #831843;
+}
+
+.image-depth-table tr:last-child td {
+    border-bottom: none;
+}
+
+.image-depth-table .image-depth-important {
+    background: #fff0f6;
+    font-weight: 700;
+}
+
+@media (max-width: 400px) {
+
+    .color-model-buttons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .color-presets {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .color-component-header label {
+        font-size: 13px;
+    }
+
+    .color-result-preview {
+        min-height: 90px;
+    }
+
+    .image-depth-table th,
+    .image-depth-table td {
+        padding: 10px 6px;
+        font-size: 13px;
+    }
+}
+
+#color-mixing-canvas {
+    image-rendering: auto;
+    aspect-ratio: 9 / 7;
+}
+
+.color-mixing-preview {
+    background: #000;
+}
+
+/* Точный ввод компонентов цветовых моделей */
+
+.color-value-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.color-value-input {
+    width: 76px;
+    box-sizing: border-box;
+    padding: 8px 6px;
+    border: 1px solid #f9a8d4;
+    border-radius: 10px;
+    background: #fff0f6;
+    color: #be185d;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.color-value-input:focus {
+    border-color: #db2777;
+    background: white;
+}
+
+.color-value-unit {
+    min-width: 12px;
+    color: #be185d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.color-value-input::-webkit-inner-spin-button,
+.color-value-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.color-value-input {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+@media (max-width: 400px) {
+
+    .color-value-input {
+        width: 62px;
+    }
+
+    .color-component-header {
+        gap: 6px;
+    }
+}
