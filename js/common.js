@@ -689,14 +689,15 @@
         message('Минуточку, кисуня…');
         const body = { nickname: $('nickname').value.trim().normalize('NFC'), password: password.value };
         try {
-            await request('register-kisunya', {
-                ...body,
-                invitation: invitation.value.trim().toUpperCase(),
-                rules_version: RULES_VERSION,
-                rules_accepted: rulesAccepted,
-                rules_answers: acceptedRulesAnswers
-            });
             if (mode === 'register') {
+
+                await request('register-kisunya', {
+                    ...body,
+                    invitation: invitation.value.trim().toUpperCase(),
+                    rules_version: RULES_VERSION,
+                    rules_accepted: rulesAccepted,
+                    rules_answers: acceptedRulesAnswers
+                });
 
                 showForm('login');
                 message('Посвящение в кисуни прошло успешно! Теперь войди ♡');
