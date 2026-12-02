@@ -3421,3 +3421,281 @@ button.reset-link:hover {
         gap: 6px;
     }
 }
+
+/* ========================================
+   ОБЯЗАТЕЛЬНЫЕ ТРЕБОВАНИЯ ПРИ РЕГИСТРАЦИИ
+   ======================================== */
+
+.registration-rules-dialog {
+    box-sizing: border-box;
+    width: min(680px, calc(100% - 24px));
+    max-height: 90dvh;
+    margin: auto;
+    padding: 26px;
+    border: 2px solid #f9a8d4;
+    border-radius: 24px;
+    background: #fff;
+    color: #374151;
+    box-shadow: 0 20px 70px rgba(157, 23, 77, 0.25);
+    overflow-y: auto;
+}
+
+.registration-rules-dialog::backdrop {
+    background: rgba(76, 5, 40, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+.registration-rules-header {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.registration-rules-header h2 {
+    margin: 12px 0;
+    color: #9d174d;
+    font-size: 23px;
+    line-height: 1.4;
+}
+
+.registration-rules-step {
+    display: inline-block;
+    padding: 6px 15px;
+    border-radius: 20px;
+    background: #fce7f3;
+    color: #9d174d;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.rules-instruction {
+    margin-bottom: 15px;
+    color: #4b5563;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.registration-rules-text {
+    box-sizing: border-box;
+    height: min(320px, 42dvh);
+    padding: 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #f9a8d4;
+    border-radius: 15px;
+    background: #fffafb;
+    color: #374151;
+    font-size: 15px;
+    line-height: 1.65;
+    scrollbar-color: #ec4899 #fce7f3;
+    scrollbar-width: thin;
+}
+
+.registration-rules-text p {
+    margin: 0 0 15px;
+}
+
+.registration-rules-text p:last-child {
+    margin-bottom: 0;
+}
+
+.registration-rules-text ul {
+    padding-left: 22px;
+    margin: 0 0 18px;
+}
+
+.registration-rules-text li {
+    margin-bottom: 9px;
+}
+
+.registration-rules-text .rules-warning {
+    padding: 15px;
+    border-left: 4px solid #be185d;
+    border-radius: 8px;
+    background: #fce7f3;
+    color: #831843;
+}
+
+
+/* Индикатор ознакомления */
+
+.rules-progress-track {
+    height: 7px;
+    margin-top: 15px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #fce7f3;
+}
+
+#rules-progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: #db2777;
+    transition: width 0.15s ease;
+}
+
+.rules-status {
+    min-height: 22px;
+    margin: 12px 0;
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.rules-status-success {
+    color: #15803d;
+}
+
+.rules-status-error {
+    color: #be123c;
+}
+
+
+/* Вопросы по требованиям */
+
+.rules-question {
+    min-width: 0;
+    margin: 0 0 18px;
+    padding: 16px;
+    border: 1px solid #f9a8d4;
+    border-radius: 15px;
+    background: #fffafb;
+}
+
+.rules-question legend {
+    max-width: 100%;
+    padding: 0 5px;
+    color: #831843;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.rules-answer-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 12px;
+    border: 1px solid #fce7f3;
+    border-radius: 10px;
+    background: white;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.rules-answer-option:hover {
+    border-color: #ec4899;
+}
+
+.rules-answer-option:has(input:checked) {
+    border-color: #db2777;
+    background: #fdf2f8;
+}
+
+.registration-rules-dialog input[type="radio"],
+.registration-rules-dialog input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    padding: 0;
+    accent-color: #db2777;
+    cursor: pointer;
+}
+
+
+/* Подтверждение ознакомления */
+
+#rules-confirm-stage h3 {
+    margin-bottom: 12px;
+    color: #9d174d;
+}
+
+#rules-confirm-stage p {
+    line-height: 1.6;
+}
+
+.rules-agreement-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 20px 0;
+    padding: 16px;
+    border: 1px solid #f9a8d4;
+    border-radius: 12px;
+    background: #fff0f6;
+    font-size: 15px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+
+/* Кнопки окна */
+
+.registration-rules-dialog button {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 10px;
+    white-space: normal;
+    line-height: 1.4;
+}
+
+.registration-rules-dialog button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.registration-rules-dialog :focus-visible {
+    outline: 2px solid #db2777;
+    outline-offset: 3px;
+}
+
+.rules-version {
+    margin: 12px 0 0;
+    color: #6b7280;
+    font-size: 12px;
+    text-align: center;
+}
+
+.registration-rules-dialog [hidden] {
+    display: none !important;
+}
+
+
+/* Мобильная адаптация */
+
+@media (max-width: 480px) {
+
+    .registration-rules-dialog {
+        padding: 16px;
+        border-radius: 18px;
+    }
+
+    .registration-rules-header h2 {
+        font-size: 19px;
+    }
+
+    .registration-rules-text {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .rules-question {
+        padding: 12px;
+    }
+
+    .rules-answer-option {
+        padding: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #rules-progress-fill {
+        transition: none;
+    }
+}
