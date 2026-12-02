@@ -143,7 +143,207 @@
     <footer>
         <p>Тренажёры по информатике</p>
     </footer>
+    <dialog id="registration-rules-dialog" class="registration-rules-dialog" aria-labelledby="registration-rules-title">
 
+        <div class="registration-rules-header">
+            <span class="registration-rules-step" id="registration-rules-step">
+                Этап 1 из 3
+            </span>
+
+            <h2 id="registration-rules-title">
+                Обязательные требования к выбору никнейма
+                на платформе GlamIT
+            </h2>
+        </div>
+
+        <!-- Этап 1. Ознакомление -->
+
+        <section id="rules-reading-stage">
+
+            <p class="rules-instruction">
+                Внимательно прочитайте требования.
+                Для продолжения необходимо ознакомиться
+                со всем текстом.
+            </p>
+
+            <div id="registration-rules-text" class="registration-rules-text" tabindex="0"
+                aria-label="Текст обязательных требований">
+
+                <p>
+                    При регистрации на платформе необходимо
+                    выбрать корректный никнейм,
+                    соответствующий нормам поведения
+                    в образовательной среде.
+                </p>
+
+                <p>
+                    <strong>
+                        Категорически запрещается использование:
+                    </strong>
+                </p>
+
+                <ul>
+                    <li>
+                        ненормативной лексики, в том числе
+                        завуалированной, сокращённой или
+                        написанной с заменой символов;
+                    </li>
+
+                    <li>
+                        оскорбительных, провокационных
+                        и непристойных выражений;
+                    </li>
+
+                    <li>
+                        слов и выражений с непристойным
+                        или дискриминационным подтекстом;
+                    </li>
+
+                    <li>
+                        никнеймов, направленных на высмеивание
+                        учащихся, педагогов и других лиц;
+                    </li>
+
+                    <li>
+                        чужих персональных данных;
+                    </li>
+
+                    <li>
+                        намеренной имитации никнеймов
+                        других пользователей;
+                    </li>
+
+                    <li>
+                        любых способов обхода
+                        перечисленных ограничений.
+                    </li>
+                </ul>
+
+                <p>
+                    Не рекомендуется использовать свои
+                    ФИО при выборе никнейма.
+                </p>
+
+                <p>
+                    Юмористический характер платформы
+                    не является основанием для нарушения
+                    данных требований.
+                </p>
+
+                <p class="rules-warning">
+                    <strong>
+                        При обнаружении недопустимого никнейма
+                        администрация платформы оставляет
+                        за собой право заблокировать или
+                        удалить учётную запись без
+                        предварительного предупреждения,
+                        в том числе с потерей накопленных
+                        результатов и позиции в рейтинге.
+                    </strong>
+                </p>
+
+                <p>
+                    Ответственность за содержание выбранного
+                    никнейма несёт владелец учётной записи.
+                </p>
+
+                <p>
+                    Регистрация на платформе означает согласие
+                    с указанными требованиями.
+                </p>
+
+            </div>
+
+            <div class="rules-progress-track" aria-hidden="true">
+
+                <div id="rules-progress-fill"></div>
+
+            </div>
+
+            <p id="rules-reading-status" class="rules-status" role="status">
+
+                Прокрутите текст до конца.
+
+            </p>
+
+            <button type="button" id="rules-to-quiz" class="account-primary" disabled>
+
+                Перейти к проверке понимания
+
+            </button>
+
+        </section>
+
+        <!-- Этап 2. Проверка понимания -->
+
+        <section id="rules-quiz-stage" hidden>
+
+            <p class="rules-instruction">
+                Ответьте на два вопроса по прочитанным
+                требованиям.
+            </p>
+
+            <div id="rules-questions"></div>
+
+            <p id="rules-quiz-status" class="rules-status" role="status">
+            </p>
+
+            <button type="button" id="rules-check-answers" class="account-primary">
+
+                Проверить ответы
+
+            </button>
+
+            <button type="button" id="rules-back-to-text" class="account-secondary">
+
+                Вернуться к требованиям
+
+            </button>
+
+        </section>
+
+        <!-- Этап 3. Подтверждение -->
+
+        <section id="rules-confirm-stage" hidden>
+
+            <h3>Подтверждение ознакомления</h3>
+
+            <p>
+                Проверка понимания требований успешно пройдена.
+            </p>
+
+            <label class="rules-agreement-label">
+
+                <input type="checkbox" id="rules-agreement">
+
+                <span>
+                    Я ознакомился(-ась) с обязательными
+                    требованиями к выбору никнейма на платформе
+                    GlamIT, понимаю их содержание и обязуюсь
+                    их соблюдать.
+                </span>
+
+            </label>
+
+            <button type="button" id="rules-to-registration" class="account-primary" disabled>
+
+                Перейти к регистрации
+
+            </button>
+
+        </section>
+
+        <button type="button" id="rules-cancel" class="reset-link">
+
+            Отменить регистрацию
+
+        </button>
+
+        <p class="rules-version">
+            Редакция требований: 1.0
+        </p>
+
+    </dialog>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/auth-storage.js"></script>
     <script src="js/common.js"></script>
